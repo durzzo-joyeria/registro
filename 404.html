@@ -27,13 +27,11 @@
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
-    iframe { display: none; }
   </style>
 </head>
 <body>
   <div class="spinner"></div>
   <p>Cargando catálogo...</p>
-  <iframe id="cookieFrame"></iframe>
 
   <script>
     const pathParts = window.location.pathname.split('/').filter(Boolean);
@@ -41,13 +39,16 @@
 
     const catalogUrl = `https://www.durzzo.com/es/${affiliateId}/mx/v13/product/list/`;
 
-    // Carga la cookie en segundo plano
-    document.getElementById("cookieFrame").src = `https://www.durzzo.com/${affiliateId}/`;
-
-    // Espera 3 segundos antes de redirigir
-    setTimeout(() => {
-      window.location.href = catalogUrl;
-    }, 3000);
+    // Intenta pegar la cookie con fetch
+    fetch(`https://www.durzzo.com/${affiliateId}/`, { 
+      mode: "no-cors",
+      credentials: "include"
+    }).finally(() => {
+      // Espera 5 segundos y redirige
+      setTimeout(() => {
+        window.location.href = catalogUrl;
+      }, 5000);
+    });
   </script>
 </body>
 </html>
