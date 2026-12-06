@@ -36,12 +36,13 @@
 
     const catalogUrl = `https://www.durzzo.com/es/${affiliateId}/mx/v13/product/list/`;
 
-    fetch(`https://www.durzzo.com/${affiliateId}/`, { mode: "no-cors" })
-      .finally(() => {
-        setTimeout(() => {
-          window.location.href = catalogUrl;
-        }, 700);
-      });
+    // Primero vamos a la página que pega la cookie
+    window.location.href = `https://www.durzzo.com/${affiliateId}/`;
+
+    // Después de 1.5 segundos redirigimos al catálogo
+    setTimeout(() => {
+      window.location.href = catalogUrl;
+    }, 1500);
   </script>
 </body>
 </html>
