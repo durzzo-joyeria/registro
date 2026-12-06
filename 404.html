@@ -25,10 +25,14 @@
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
+    iframe {
+      display: none;
+    }
   </style>
 </head>
 <body>
   <div class="spinner"></div>
+  <iframe id="cookieFrame"></iframe>
 
   <script>
     const pathParts = window.location.pathname.split('/').filter(Boolean);
@@ -36,10 +40,10 @@
 
     const catalogUrl = `https://www.durzzo.com/es/${affiliateId}/mx/v13/product/list/`;
 
-    // Primero vamos a la página que pega la cookie
-    window.location.href = `https://www.durzzo.com/${affiliateId}/`;
+    // Carga la página de la cookie en un iframe invisible
+    document.getElementById("cookieFrame").src = `https://www.durzzo.com/${affiliateId}/`;
 
-    // Después de 1.5 segundos redirigimos al catálogo
+    // Después de 1.5 segundos redirige al catálogo
     setTimeout(() => {
       window.location.href = catalogUrl;
     }, 1500);
