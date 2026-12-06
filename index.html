@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cargando catálogo...</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid #f0f0f0;
+      border-top: 5px solid #222;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="spinner"></div>
+
+  <script>
+    const pathParts = window.location.pathname.split('/').filter(Boolean);
+    const affiliateId = pathParts[pathParts.length - 1] || "8873409";
+
+    const catalogUrl = `https://www.durzzo.com/es/${affiliateId}/mx/v13/product/list/`;
+
+    fetch(`https://www.durzzo.com/${affiliateId}/`, { mode: "no-cors" })
+      .finally(() => {
+        setTimeout(() => {
+          window.location.href = catalogUrl;
+        }, 700);
+      });
+  </script>
+</body>
+</html>
